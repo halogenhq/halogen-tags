@@ -7,7 +7,7 @@ Spatie's tags in a [Halogen](https://github.com/halogenhq/halogen) panel, over [
 The crate has no release yet, so add it to your application from its repository:
 
 ```shell
-cargo add halogen-tags --git https://github.com/halogenhq/halogen-tags
+cargo add halogen-tags --git https://github.com/halogenhq/halogen-tags --branch release/0.5
 ```
 
 A model that carries tags has a morph alias and implements laravel-tags' `HasTags`, which the crate re-exports:
