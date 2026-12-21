@@ -2,14 +2,23 @@
 
 Spatie's tags in a [Halogen](https://github.com/halogenhq/halogen) panel, over [laravel-tags](https://spatie.be/docs/laravel-tags-rust) for Laravel for Rust and [its Go port](https://github.com/spatie/laravel-tags-go). A field writes the tags of one type of a record, a column, an entry and a filter read them, and a page of each type lists its tags with how many records carry them, renames one in each language, keeps their order and deletes one.
 
-| Edition | Package |
+| Language | Package |
 |---|---|
-| [Laravel for Rust](rust/README.md) | `halogen-tags` |
-| [Laravel for Go](go/README.md) | `github.com/halogenhq/halogen-tags/go` |
+| [Halogen for Laravel Rust](rust/README.md) | `halogen-tags` |
+| [Halogen for Laravel Go](go/README.md) | `github.com/halogenhq/halogen-tags/go` |
 
-Neither package has a release yet. An edition's README has its installation from this repository, its settings and its tests.
+## Installation
 
-The field is a custom element that imports no framework, so it runs on every renderer, and the pages draw with Halogen's own list and actions. Every word that the plugin shows is a key of its catalog, `lang/en.json` and `lang/vi.json`, the same in both editions.
+The plugin requires Halogen 0.5 on Laravel 0.4.
+
+```shell
+cargo add halogen-tags
+go get github.com/halogenhq/halogen-tags/go@v0.1.0
+```
+
+Each package embeds the field's element, so an application installs nothing from npm. Each language's README has its setup, its settings and its tests.
+
+The field is a custom element that imports no framework, so it runs on every renderer, and the pages draw with Halogen's own list and actions. Every word that the plugin shows is a key of its catalog, `lang/en.json` and `lang/vi.json`, the same in both languages, and an application rewords it or gives it another locale.
 
 ## What it does differently from Filament's plugin
 
@@ -24,13 +33,12 @@ The field is a custom element that imports no framework, so it runs on every ren
 
 Spatie's tags have no tenant column, so under a tenant each type is the tenant's own, stored as `topic:Publication:3` from the tenant's model and key, and the untyped tags under `Publication:3`. A tenant's identity rather than its slug keeps its tags when the slug changes. A type that every tenant shares, such as `language`, is named with `shared_type` or `SharedType`, and the untyped tags with `shared_untyped` or `SharedUntyped`. The field, the filter and the page follow the same type.
 
-## Where the editions differ
+## Where the languages differ
 
 | | Rust | Go |
 |---|---|---|
 | The assignments' table | Spatie's `Config`, from the application's configuration | `TAGS_TABLE` and `TAGS_MORPH_NAME` in the process's environment, as the port reads them, since it exports no configuration |
 | A deleted owner's tags | Spatie's listener of the model's `Deleted` event | A listener of `model.Deleted` in the delete's transaction, which calls the port's `DetachAll` |
-| Another language than English and Vietnamese | Waits on [laravel/rust-framework#1293](https://github.com/laravel/rust-framework/issues/1293) | The application gives the plugin's catalog each locale's messages, as the [Go README](go/README.md#languages) shows |
 
 ## What it leaves out
 
@@ -39,7 +47,7 @@ Spatie's tags have no tenant column, so under a tenant each type is the tenant's
 
 ## The element
 
-`ui/` holds the field's element, its stylesheet, its props' schema and the catalog, which `npm run build` copies into each edition:
+`ui/` holds the field's element, its stylesheet, its props' schema and the catalog, which `npm run build` copies into each language's package:
 
 ```shell
 cd ui
@@ -48,18 +56,18 @@ npm test
 npm run build
 ```
 
-`npm test` runs the element against Halogen's element contract and its own behavior, with no renderer. CI fails when an edition's copy isn't what `ui/` builds, and when a stylesheet names a color rather than a design token.
+`npm test` runs the element against Halogen's element contract and its own behavior, with no renderer. CI fails when a language's copy isn't what `ui/` builds, and when a stylesheet names a color rather than a design token.
 
 ## Releases
 
-A tag `vX.Y.Z` releases the crate and the Go module at that version, once `CHANGELOG.md` has a section of it, the manifest is at it and both build.
+A tag `vX.Y.Z` releases the crate at that version and tags the Go module `go/vX.Y.Z`, once `CHANGELOG.md` has a section of it, the manifest is at it and both build.
 
 ## Reporting a vulnerability
 
 Report a vulnerability privately through the repository's security advisories, not in an issue. Once a release fixes it, the maintainers publish it in:
 
 - Halogen's [plugin directory](https://github.com/halogenhq/plugins), through a pull request that adds it to `advisories.toml`, or an issue. `halogen:doctor --advisories` then warns the applications on an affected version.
-- The database that the edition's tools read: [RustSec's](https://github.com/rustsec/advisory-db) for a crate, once it meets [the lower bounds of use](https://github.com/rustsec/advisory-db/blob/main/CONTRIBUTING.md), and [Go's](https://go.dev/doc/security/vuln/) for a module, through an [issue](https://github.com/golang/vulndb/issues/new/choose).
+- The database that the language's tools read: [RustSec's](https://github.com/rustsec/advisory-db) for a crate, once it meets [the lower bounds of use](https://github.com/rustsec/advisory-db/blob/main/CONTRIBUTING.md), and [Go's](https://go.dev/doc/security/vuln/) for a module, through an [issue](https://github.com/golang/vulndb/issues/new/choose).
 
 ## License
 
