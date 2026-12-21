@@ -1,13 +1,13 @@
 # halogen-tags
 
-Spatie's tags in a [Halogen](https://github.com/halogenhq/halogen) panel, over [laravel-tags](https://github.com/spatie/laravel-tags-rust). A field writes the tags of one type of a record, a column, an entry and a filter read them, and a page of each type lists its tags. The [repository's README](https://github.com/halogenhq/halogen-tags#readme) says what it does differently from Filament's plugin, how it keeps tenants apart and where the editions differ.
+Spatie's tags in a [Halogen](https://github.com/halogenhq/halogen) panel, over [laravel-tags](https://github.com/spatie/laravel-tags-rust). A field writes the tags of one type of a record, a column, an entry and a filter read them, and a page of each type lists its tags. The [repository's README](https://github.com/halogenhq/halogen-tags#readme) says what it does differently from Filament's plugin, how it keeps tenants apart and where the languages differ.
 
 ## Installation
 
-The crate has no release yet, so add it to your application from its repository:
+The crate requires Halogen 0.5 on Laravel 0.4:
 
 ```shell
-cargo add halogen-tags --git https://github.com/halogenhq/halogen-tags --branch release/0.5
+cargo add halogen-tags
 ```
 
 A model that carries tags has a morph alias and implements laravel-tags' `HasTags`, which the crate re-exports:
@@ -119,7 +119,7 @@ TagsPlugin::default()
 
 ## Languages
 
-The plugin speaks English and Vietnamese, from `lang/en.json` and `lang/vi.json`. An application can't give it another language yet, which waits on [laravel/rust-framework#1293](https://github.com/laravel/rust-framework/issues/1293).
+The plugin speaks English and Vietnamese, from `lang/en.json` and `lang/vi.json`. An application rewords the catalog, or gives it another locale, with the panel's `catalog_translations::<TagsText>(locale, json)`.
 
 ## Compatibility
 
@@ -139,8 +139,6 @@ DATABASE_URL=postgres://127.0.0.1/tags cargo test
 ```
 
 `dist`, `lang` and `resources/js` are what `ui/` builds, so change them there.
-
-crates.io trusts the `release` workflow once it has the crate, so publish the first version by hand with an API token, before its tag. Then name the repository, `release.yml` and the `release` environment as the crate's trusted publisher.
 
 ## License
 

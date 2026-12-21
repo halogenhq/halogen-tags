@@ -1,13 +1,13 @@
 # halogen-tags
 
-Spatie's tags in a [Halogen](https://github.com/halogenhq/halogen) panel, over [laravel-tags for Go](https://github.com/spatie/laravel-tags-go). A field writes the tags of one type of a record, a column, an entry and a filter read them, and a page of each type lists its tags. The [repository's README](../README.md) says what it does differently from Filament's plugin, how it keeps tenants apart and where the editions differ.
+Spatie's tags in a [Halogen](https://github.com/halogenhq/halogen) panel, over [laravel-tags for Go](https://github.com/spatie/laravel-tags-go). A field writes the tags of one type of a record, a column, an entry and a filter read them, and a page of each type lists its tags. The [repository's README](../README.md) says what it does differently from Filament's plugin, how it keeps tenants apart and where the languages differ.
 
 ## Installation
 
-The module has no release yet. It requires Halogen 0.5.0, which is on Halogen's `release/0.5` until its release, and Laravel for Go 0.4. Add it at the commit of its own `release/0.5`, since `go get` takes no branch with a slash in its name:
+The module requires Halogen 0.5 on Laravel 0.4:
 
 ```shell
-go get "github.com/halogenhq/halogen-tags/go@$(git ls-remote https://github.com/halogenhq/halogen-tags release/0.5 | cut -f1)"
+go get github.com/halogenhq/halogen-tags/go@v0.1.0
 ```
 
 Say who manages the tags on their pages:
